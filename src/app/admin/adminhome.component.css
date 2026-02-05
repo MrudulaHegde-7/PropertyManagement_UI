@@ -1,0 +1,103 @@
+.view {
+  background-color: #fff;
+  color: orange;
+}
+
+.view:hover {
+  background-color: orange;
+  color: #fff;
+}
+.table {
+  width: 80%;
+  margin-left: 2rem;
+  position: absolute;
+  z-index: -1;
+  top: 5rem;
+  left: 10%;
+  display: flex;
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: black;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 1000;
+  color: white;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 10px;
+}
+:root {
+  --primary-color: #9b59b6; /* soft lavender */
+  --primary-dark: #6c3483; /* deeper purple for hover */
+  --bg-light: #f4f0fa;     /* subtle lavender background */
+  --text-light: #ffffff;
+}
+
+/* Container styling */
+.table-container {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 20px;
+  background-color: #fff;
+  margin-top: 80px; /* 👈 Adjust based on your navbar height */
+  padding: 20px;
+}
+
+/* Table styling */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+
+
+thead tr {
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+  font-weight: bold;
+}
+
+th, td {
+  text-align: center;
+  padding: 12px 15px;
+  border: 1px solid #dee2e6;
+}
+
+tbody tr:hover {
+  background-color: #f1faff;
+  transition: background-color 0.3s ease;
+}
+
+/* Badge styling for status */
+.badge {
+  font-size: 0.75rem;
+  padding: 5px 10px;
+  border-radius: 12px;
+}
+
+/* View Details button */
+.btn-outline-warning {
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.btn-outline-warning:hover {
+  background-color: #ffc107;
+  color: #000;
+}

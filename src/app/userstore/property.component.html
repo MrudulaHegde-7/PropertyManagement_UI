@@ -1,0 +1,158 @@
+<!-- <home-nav> </home-nav>
+<br><br><br><br><br>
+<div> -->
+<!-- <input type="text" placeholder="Search by location"
+style="width: 450px; padding: 2px 20px; margin: 10px 0px; height: 30px;"
+> -->
+<!-- <select [(ngModel)]="filterText">
+ <span>location</span>
+  <option [defaultSelected]="" value="">All Cities</option>
+
+  <option *ngFor="let city of cities" value="{{city}}"  >{{city}}</option>
+</select>
+</div>
+
+<div class="bdy">
+
+  <div class="maincard"> -->
+<!-- loop through properties using ngFor directive -->
+<!-- <div class="card card1" *ngFor="let property of properties">
+      <h1 class="title">{{ property?.name }}</h1>
+      <div class="title">
+        <i class="fas fa-map-marker-alt"></i>
+        {{ property.propertyLocation?.city }}
+      </div>
+      <img
+        class="card-img-top"
+        src="{{ property.imageUrl }}"
+        alt="Card image cap"
+      />
+      <div class="div1">
+        <div><i class="far fa-building"></i> Area</div>
+        <div class="propertyvalues">{{ property.area }} m<sup>2</sup></div>
+      </div>
+      <div class="div1">
+        <div><i class="fas fa-coins"></i> TotalCost</div>
+        <div class="propertyvalues">{{ property.totalCost | currency : "INR" : "symbol"}}</div>
+      </div>
+      <div class="div1">
+        <div><i class="fas fa-chart-line"></i> ShareValue</div>
+        <div class="propertyvalues">{{ property.shareVal | currency : "INR" : "symbol"  }}</div>
+      </div>
+      <div class="div1">
+        <div><i class='fas fa-hand-holding-usd'></i>Yeild</div>
+        <div class="propertyvalues">{{ property. yield_value }}%</div>
+      </div>
+      <div class="div1">
+        <div><i class="fa fa-window-close-o"></i>Blocking Units</div>
+        <div class="propertyvalues">{{ property.blockedunits }}</div>
+      </div>
+
+      <div class="butt">
+        <button
+          type="button"
+          class="btn btn-primary"
+          *ngIf="customer != null"
+          [ngClass]="{ 'btn-danger': property.remainingUnits == 0 }"
+          [routerLink]="['/home', property.id]"
+        >
+          {{ property.remainingUnits === 0 ? 'Fully Funded' : 'View Opportunities' }}
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          *ngIf="customer == null"
+          routerLink="/signin"
+        >
+          View Opportunities
+        </button>
+</div>
+    </div>
+  </div>
+</div>
+<footer-nav></footer-nav> -->
+
+
+
+<home-nav> </home-nav>
+<div class="bdy">
+  
+
+  <div class="col-md-12">
+    <div class="properties-filter-inner-wrapper operation" style="flex-direction: row; padding-left: 50px;">
+
+
+      <select [(ngModel)]="filterText" style="border: none;" class="city">
+        <option style="border: none; " [defaultSelected]="" value="">All Cities</option>
+        <option style="border: none; padding-bottom: 3px;" *ngFor="let city of cities" value="{{city}}">{{city}}</option>
+      </select>
+
+
+      <select [(ngModel)]="sortBy" style=" border: none;" class="sort">
+        <option style="border: none;padding-bottom: 3px;" value="Share Value">Share Value</option>
+        <option style="border: none;padding-bottom: 3px;" value="Remining Units">Remining Units</option>
+        <option style="border: none;padding-bottom: 3px;" value="Yeild">Yeild</option>
+        <option [defaultSelected]="sortBy" value="Most Blocked By Users">Most Selling</option>
+      </select>
+
+      <div class="search">
+        <i class="fa fa-search"></i>
+        <input type="text"  [(ngModel)]="searchByName" style="width: 100%;height: 75%; color:black;" placeholder="Search Property here " >
+        
+
+      </div>
+
+
+
+
+
+    </div>
+  </div>
+
+  <div class="maincard">
+    <!-- loop through properties using ngFor directive -->
+    <div class="card card1" *ngFor="let property of properties">
+      <h1 class="title">{{ property?.name }}</h1>
+      <div class="title">
+        <i class="fa fa-map-marker"></i>
+        {{ property.propertyLocation?.city }}
+      </div>
+      <img class="card-img-top" src="{{ property.imageUrl }}" alt="Card image cap" />
+      <div class="div1">
+        <div><i class="fa fa-building"></i>   Area</div>
+        <div class="propertyvalues">{{ property.area }} <sup>SF</sup></div>
+      </div>
+      <div class="div1">
+        <div><i class="fa fa-exclamation-circle"></i> Blocked units</div>
+        <div class="propertyvalues">
+          {{ property.blockedUnits  }}
+        </div>
+      </div>
+
+      <div class="div1">
+        <div><i class="fa fa-balance-scale"></i> Yield</div>
+        <div class="propertyvalues">
+          {{ property.yield_value }}%
+        </div>
+      </div>
+      <div class="div1">
+        <div><i class="fa fa-line-chart"></i> Share Value</div>
+        <div class="propertyvalues">
+          {{ property.shareVal | currency : "INR" : "symbol" }}
+        </div>
+      </div>
+      <div class="butt">
+        <button type="button" class="btn btn-primary" *ngIf="customer != null"
+          [disabled]="property.remainingUnits === 0" [routerLink]="['/home', property.id]">
+          View Opportunities
+        </button>
+        <button type="button" class="btn btn-primary" *ngIf="customer == null" routerLink="/signin">
+          View Opportunities
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<footer-nav></footer-nav>

@@ -1,0 +1,99 @@
+<admin-component></admin-component>
+
+<div class="main-content">
+  <div class="actions">
+    <div>
+      <button
+        [routerLink]="['/add/edit/', property1?.id]"
+        style="margin-right: 0.5rem; padding: 0.2rem 1.2rem; border: none; background-color: rgb(255, 255, 255);"
+      >
+        <i class="fa fa-edit" style="font-size: 31px; color: orange;"></i>
+      </button>
+
+      <button style="border: none; background-color: white" (click)="deleteProperty(property1?.id)">
+        <i class="fa fa-trash" aria-hidden="true" style="color: red; font-size: xx-large;"></i>
+      </button>
+
+      <button type="reset" class="btn btn-secondary" routerLink="/admin" style="margin-left: 2rem">
+        Back
+      </button>
+    </div>
+  </div>
+
+  <div class="card mb-3 imgcard">
+    <img [src]="property1?.imageUrl" class="card-img-top" alt="Property Image" />
+
+    <div class="address">
+      <span><i class="fa fa-map-marker" style="font-size: 38px"></i></span>
+      <address>
+        <strong>{{ property1?.name }}</strong><br />
+        <span>{{ property1?.propertyLocation?.street }}, </span>
+        <span>{{ property1?.propertyLocation?.city }} - </span>
+        <span>{{ property1?.propertyLocation?.pincode }}</span><br />
+        <span>{{ property1?.propertyLocation?.state }}</span><br />
+        <span>{{ property1?.propertyLocation?.country }}</span>
+      </address>
+
+      <hr />
+
+      <div class="propDetails">
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-building"></i> Area</p>
+          {{ property1?.area }} <sup>SF</sup>
+        </div>
+
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-tags"></i> Total Cost</p>
+          {{ property1?.totalCost }}
+        </div>
+
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-chart-line"></i> Share Value</p>
+          {{ property1?.shareVal }}
+        </div>
+
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-sitemap"></i> Total Units</p>
+          {{ property1?.totalUnits }}
+        </div>
+
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-sitemap"></i> Remaining Units</p>
+          {{ property1?.remainingUnits }}
+        </div>
+
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-calendar-alt"></i> Start Date</p>
+          {{ property1?.startDate | date }}
+        </div>
+
+        <div class="pro">
+          <p class="proHeading"><i class="fa fa-calendar-alt"></i> Modified On</p>
+          {{ property1?.modifiedOn | date }}
+        </div>
+
+        <div class="pro">
+          <p class="proHeading">
+            <i class="fa" [ngClass]="{ 'fa-thumbs-up': property1?.status == 'active', 'fa-thumbs-down': property1?.status == 'inactive' }"></i>
+            Status
+          </p>
+          {{ property1?.status }}
+        </div>
+
+        <div style="padding: 1rem;">
+          <div class="map-wrapper">
+            <iframe
+  *ngIf="property1?.sanitizedMapUrl"
+  [src]="property1?.sanitizedMapUrl"
+  style="border:0;"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

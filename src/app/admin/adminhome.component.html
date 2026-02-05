@@ -1,0 +1,38 @@
+<div><admin-component></admin-component></div>
+
+<!-- Add this inside your component HTML file -->
+
+<div class="table-container">
+  <table>
+    <thead>
+      <tr>
+        <th>Property Name</th>
+        <th>Status</th>
+        <th>Start Date</th>
+        <th>Share Value</th>
+        <th>Remaining Units</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let property of properties">
+        <td>{{ property.name }}</td>
+        <td><span class="badge badge-success">ACTIVE</span></td>
+        <td>{{ property.startDate | date }}</td>
+        <td>₹{{ property.shareVal }}</td>
+        <td>{{ property.remainingUnits }}</td>
+        <td>
+          <button
+            class="btn btn-outline-warning"
+            [routerLink]="['/admin', property.id]"
+          >
+            View Details
+          </button>
+        </td>
+        
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+

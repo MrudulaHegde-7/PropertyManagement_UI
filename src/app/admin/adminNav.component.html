@@ -1,0 +1,46 @@
+<nav class="nav">
+  <div class="navigations">
+    <ul class="navList">
+      <li><button
+        type="button"
+        class="add fa fa-home"
+        routerLink="/admin"
+        style="width: 100%"
+        routerLinkActive="active"
+      >
+        Home
+      </button></li>
+      <li><button
+        type="button"
+        class="add"
+        style="width: 100%;"
+        routerLink="/order"
+        routerLinkActive="active"
+      >
+        Orders
+      </button></li>
+      <li><button
+        type="button"
+        class="add"
+        style="width: 100%"
+        routerLink="/add"
+        routerLinkActive="active"
+      >
+        Add Property
+      </button></li>
+      <li>
+        <button
+        type="button"
+        class="add logout-btn"
+        style="width: 100%"
+        routerLink="/home"
+        >
+        <i class="fa fa-sign-out" aria-hidden="true" style="margin-right: 8px;"></i>logout
+        </button>
+      </li>
+    </ul>
+    <div class="profile fa fa-user-circle "> {{ admin?.adminName}}</div>
+  </div>
+
+ 
+</nav>

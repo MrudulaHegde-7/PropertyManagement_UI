@@ -1,0 +1,63 @@
+.table{
+  position: absolute;
+  z-index: -1;
+  top: 5rem;
+  width: 80%;
+  left: 10%;
+  table-layout: auto;
+  word-wrap: break-word;
+
+}
+.text-success {
+  color: green;
+}
+
+.text-danger {
+  color: red;
+}
+
+
+.table-container {
+  margin-top: 80px;
+  overflow-x: auto;
+  padding: 10px;
+  max-width: 100%;
+}
+
+/* Prevent large tables from exceeding screen */
+table {
+  table-layout: auto;
+  word-wrap: break-word;
+  min-width: 100%;
+  table-layout: auto;
+  word-wrap: break-word;
+}
+
+
+
+.custom-table-container {
+  margin-top: 100px;
+  padding: 10px;
+  overflow-x: auto;
+  width: 100%;
+}
+
+/* Prevent horizontal scroll globally */
+body, html {
+  overflow-x: hidden;
+}
+
+/* If any container has fixed width, remove it or set max-width */
+
+
+/* Stop full-page horizontal scroll */
+:host {
+  display: block;
+  overflow-x: hidden;
+}
+
+/* Prevent container from overflowing */
+.container, .main-content {
+  max-width: 100%;
+  overflow-x: hidden;
+}

@@ -1,0 +1,351 @@
+.navbar {
+  display: flex;
+  background-color: #000;
+  
+  justify-content: space-between;
+  height: fit-content;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  
+  padding: 0;
+  z-index: 4000;
+  
+}
+
+
+.navbar-scrolled {
+  background-color: #000; /* Set the new background color */
+  color: white;
+}
+.ggdl93 {
+  align-items: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: inline-flex;
+  height: 30px;
+  width: 30px;
+  color: #212f3d;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #f1f1f1;
+  display: none;
+}
+
+.profile {
+  display: flex;
+  flex-direction: row;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: 20px;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  text-transform: capitalize;
+  text-decoration: none;
+  gap: 0.5rem;
+  color: white;
+
+  margin-right: 3rem;  /* ensure this is above navbar but below dropdown */
+}
+.profile-wrapper {
+  position: relative;
+  display: inline-block;
+  z-index: 1001; /* Make sure it's above headers */
+}
+
+.dropdown{
+  position: absolute;
+  top: 2.5rem;
+  right: 0;
+  width: 10rem;
+  padding: 1rem;
+  background-color: white;
+  color: red;
+  border-radius: 5px;
+  z-index: 1000; /* Make sure it floats above header elements */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+}
+
+.login {
+  color: white;
+  margin: auto;
+  padding-right: 1rem;
+  padding-left: 1rem;
+  border: solid 1px;
+  background: none;
+  border-radius: 50px;
+  font-size: larger;
+  border-color: #6b6868;
+ 
+
+
+}
+
+.login:hover{
+  background-color: #ef7070;
+  color: #fff;
+  transition: all 0.5s;
+}
+
+.cover-img {
+  width: 100%;
+  opacity: 0.7;
+
+  /* position: absolute; */
+}
+
+.site-name {
+  padding: 5px 30px;
+  color: #e74c36;
+  display: flex;
+  flex-direction: row;
+}
+.logo {
+  width: 28px;
+  position: relative;
+}
+.site-menu {
+  padding: 0.6rem;
+  position: relative;
+  top: 0px;
+}
+.active-link {
+  color:rgb(217, 65, 65) !important;
+  font-weight: bold;
+  border-bottom: 2px solid red  !important;
+}
+
+.buttons {
+
+  text-decoration: none;
+  color: white;
+  padding-left: 0rem;
+  border: none;
+  /* background-color:#150d0113; */
+  background: none;
+  font-size: larger;
+  position: relative;
+  z-index: 2;
+  transition: color 0.2s ease-in-out;
+  
+}
+
+/* .buttons:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2.5px;
+} */
+
+.buttons::before,
+.buttons::after {
+  content: ""; /* Empty content for the pseudo-elements */
+  position: absolute;
+  bottom: -2px; /* Position the underline at the bottom of the button */
+  height: 2px; /* Set the height of the underline */
+  width: 0%; /* Start with the underline at 0% width */
+  background-color: rgb(196, 58, 58); /* Set the color of the underline */
+  transition: width 0.2s ease-in-out; /* Add a transition to the width property */
+}
+
+.buttons::before {
+  left: 0; /* Position the left part of the underline at the left of the button */
+}
+
+.buttons::after {
+  right: 0; /* Position the right part of the underline at the right of the button */
+}
+
+.buttons:hover::before {
+  width: 50%; /* On hover, transform the left part of the underline from 0% to 50% width */
+}
+
+.buttons:hover::after {
+  width: 50%; /* On hover, transform the right part of the underline from 0% to 50% width */
+}
+
+.buttons-scrolled {
+  color: #fff; /* Set the new text color */
+}
+
+.buttons-scrolled::before,
+.buttons-scrolled::after {
+  background-color: rgb(196, 58, 58); /* Set the new underline color */
+}
+
+.list {
+  margin: auto;
+  list-style: none;
+  display: flex;
+  gap: 7rem !important;/* Increase this value */
+  align-items: center;
+  justify-content: center; /* optional: center the whole list */
+}
+.dropdown {
+  position: absolute;
+  top: 2.5rem;
+  right: 0; /* keep it aligned to right */
+  transform: translateX(5%); /* shift it a little inward */
+  width: 11rem;
+ padding-bottom: 0.1rem;
+  background-color: white;
+  color: red;
+  border-radius: 5px;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.profile {
+  display: flex;
+  flex-direction: row;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  font-size: 20px;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  text-transform: capitalize;
+  text-decoration: none;
+  gap: 0.5rem;
+  color: white;
+
+  margin-right: 3rem;  /* ensure this is above navbar but below dropdown */
+}
+
+
+/* Global Font Style */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+
+
+
+/* Navbar when scrolled */
+.navbar-scrolled {
+  background-color: #111;
+  color: white;
+}
+
+/* Logo */
+.logo {
+  width: 30px;
+  position: relative;
+}
+
+/* Site name */
+.site-name {
+  padding: 5px 30px;
+  color: #e74c3c;
+  display: flex;
+  flex-direction: row;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+/* Menu */
+.site-menu {
+  padding: 0.6rem;
+  position: relative;
+  top: 0px;
+}
+
+/* Navigation links */
+.buttons {
+  text-decoration: none;
+  color: white;
+  background: none;
+  font-size: 18px;
+  font-weight: 500;
+  border: none;
+  position: relative;
+  z-index: 2;
+  padding: 0.4rem 0;
+  transition: all 0.3s ease-in-out;
+}
+
+.buttons::before,
+.buttons::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  height: 2px;
+  width: 0%;
+  background-color: #e74c3c;
+  transition: width 0.3s ease-in-out;
+}
+
+.buttons::before {
+  left: 0;
+}
+
+.buttons::after {
+  right: 0;
+}
+
+.buttons:hover {
+  color: #e74c3c;
+}
+
+.buttons:hover::before,
+.buttons:hover::after {
+  width: 50%;
+}
+
+/* Button color on scroll */
+.buttons-scrolled {
+  color: #fff;
+}
+
+.buttons-scrolled::before,
+.buttons-scrolled::after {
+  background-color: #e74c3c;
+}
+
+/* Login button */
+.login {
+  color: white;
+  margin: auto;
+  padding: 0.4rem 1rem;
+  border: 2px solid #e74c3c;
+  background: transparent;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login:hover {
+  background-color: #e74c3c;
+  color: white;
+}
+
+/* List */
+.list {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+
+/* Icon */
+.ggdl93 {
+  align-items: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  display: inline-flex;
+  height: 30px;
+  width: 30px;
+  color: #212f3d;
+}
+
+/* Image */
+.cover-img {
+  width: 100%;
+  opacity: 0.7;
+}

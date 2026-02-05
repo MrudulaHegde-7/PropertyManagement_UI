@@ -1,0 +1,107 @@
+.nav {
+  width: 100%;
+  background: linear-gradient(to right, #3e3e3e, #1c1c1c);
+  color: aliceblue;
+  height: 3.5rem;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  font-variant: all-small-caps;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+}
+.navigations {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1300px;
+}
+
+.navList {
+  margin: auto;
+  list-style: none;
+  display: flex;
+  gap: 7rem !important;/* Increase this value */
+  align-items: center;
+  justify-content: center; /* optional: center the whole list */
+}
+.add {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+ 
+  position: relative;
+  transition: all 0.3s ease;
+}
+.add::before,
+.add::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: rgb(196, 58, 58);
+  transition: width 0.3s ease-in-out;
+}
+
+.add::before {
+  left: 50%;
+}
+
+.add::after {
+  right: 50%;
+}
+.add:hover::before,
+.add:hover::after {
+  width: 50%;
+}
+
+/* === Hover Color === */
+.add:hover {
+  color: #e74c3c;
+}
+
+/* === Active Button Style === */
+.active {
+  color:rgb(217, 65, 65) !important;
+  font-weight: bold;
+  border-bottom: 2px solid red  !important;
+}
+.add.active::before,
+.add.active::after {
+  display: none;
+}
+
+.profile {
+  
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  display: flex;
+  align-items: center;  
+  gap: 0.5rem;
+  padding-left: 2rem;
+  cursor: pointer;
+}
+
+.profile .fa-user-circle {
+  font-size: 2rem; /* or 2rem, adjust as needed */
+}
+.logout-btn::before,
+.logout-btn::after {
+  display: none !important;
+}

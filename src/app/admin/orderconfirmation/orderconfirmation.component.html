@@ -1,0 +1,41 @@
+<div><admin-component></admin-component></div>
+<div style="width: 100%; overflow-x: auto;">
+  <table class="table table-striped" style="min-width: 1000px;">
+    <thead style="background-color: #caecfffb;">
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Property</th>
+        <th>Order Price</th>
+        <th>No. of Units</th>
+        <th>Order Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>{{ order.orderId }}</td>
+        <td>{{ order.customerId?.customerName }}</td>
+        <td>{{ order.propertyId?.name }}</td>
+        <td>{{ order.orderPrice | currency:'INR' }}</td>
+        <td>{{ order.noOfUnits }}</td>
+        <td>{{ order.orderDate | date }}</td>
+        <td [ngClass]="{
+              'text-success': order.orderStatus === 'approved',
+              'text-danger': order.orderStatus === 'pending'
+            }">
+          {{ order.orderStatus }}
+        </td>
+        <td>
+          <button class="btn btn-sm btn-warning" *ngIf="order.orderStatus === 'pending'" (click)="getOrder(order.orderId!)">
+            Approve
+          </button>
+          <button class="btn btn-sm btn-danger" *ngIf="order.orderStatus === 'pending'" (click)="confirmDeleteOrder(order.orderId!)">
+            Cancel
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

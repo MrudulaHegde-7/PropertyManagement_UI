@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, #f7f7f7 50%, #e4e4e4 100%);
+  background-size: cover;
+}
+
+.main-content {
+  width: 85%;
+  margin: auto;
+  position: relative;
+  top: 70px;
+  z-index: 0;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 1200px;
+}
+
+.imgcard {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.imgcard img {
+  width: 50%;
+  height: auto;
+  border-right: 2px solid #ddd;
+  border-radius: 10px 0 0 10px;
+}
+
+.address {
+  width: 50%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #333;
+  background-color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+strong {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.propDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.proHeading {
+  font-size: 1.4rem;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.pro {
+  flex: 1 1 30%;
+  color: #555;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.pro:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.map-wrapper {
+  width: fit-content; /* or use a specific width like 300px */
+  height: fit-content;
+  margin: 2rem auto;
+  background-color: #f8f8f8;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  padding: 1rem;
+}
+.map-wrapper iframe {
+  width: 300px;
+  height: 200px;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .imgcard {
+    flex-direction: column;
+  }
+
+  .imgcard img,
+  .address {        
+    width: 100%;
+    max-width: 100%;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .pro {
+    flex: 1 1 100%;
+  }
+
+  .map-wrapper {
+    width: 400px;
+    height: 200px;
+  }
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 0;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+}
